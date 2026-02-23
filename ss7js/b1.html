@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let playerIds = [];
+        let playerPositions = [];
+
+        let positionMap = {
+            1: "Thủ môn",
+            2: "Hậu vệ",
+            3: "Tiền vệ",
+            4: "Tiền đạo"
+        };
+
+        let n = +prompt("Có bao nhiêu cầu thủ cần nhập ");
+
+        for (let i = 0; i < n; i++) {
+            console.log(`Nhập cầu thủ ${i + 1}:`);
+
+            let id;
+            while (true) {
+                id = prompt(`Nhập mã cầu thủ ${i + 1}:`);
+                let isDuplicate = false;
+                for (let j = 0; j < playerIds.length; j++) {
+                    if (playerIds[j] === id) {
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+                if (!isDuplicate) break;
+                alert("Mã cầu thủ đã tồn tại");
+            }
+
+            let posNum;
+            while (true) {
+                posNum = +prompt("Vị trí (1: Thủ môn, 2: Hậu vệ, 3: Tiền vệ, 4: Tiền đạo):");
+                if (posNum >= 1 && posNum <= 4) break;
+                alert("Chỉ chọn từ 1 đến 4");
+            }
+
+            playerIds.push(id);
+            playerPositions.push(positionMap[posNum]);
+        }
+
+        function printTeamRoster() {
+            console.log(`Đội bóng hiện tại (${playerIds.length} cầu thủ):`);
+            for (let i = 0; i < playerIds.length; i++) {
+                console.log(`${i + 1}. ${playerIds[i]} - ${playerPositions[i]}`);
+            }
+        }
+
+        function findPlayersByPosition(positionName) {
+            let indices = [];
+            for (let i = 0; i < playerPositions.length; i++) {
+                if (playerPositions[i] === positionName) {
+                    indices.push(i);
+                }
+            }
+            return indices;
+        }
+
+        let searchPosNum = +prompt("Nhập vị trí cầu thủ muốn đếm (1: Thủ môn, 2: Hậu vệ, 3: Tiền vệ, 4: Tiền đạo):");
+        let searchPosName = positionMap[searchPosNum];
+
+        printTeamRoster();
+
+        let resultIndices = findPlayersByPosition(searchPosName);
+        console.log(`Số cầu thủ ở vị trí ${searchPosName}: ${resultIndices.length}`);
+        console.log(`Các chỉ số cầu thủ ở vị trí ${searchPosName}}`);
+    </script>
+</body>
+
+</html>

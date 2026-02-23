@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let playerIds = ["P001", "P002", "P003"];
+        let playerNames = ["Quế Ngọc Hải", "Nguyễn Quang Hải", "Nguyễn Tiến Linh"];
+        let playerJerseyNumbers = [3, 19, 22];
+
+        
+        function printPlayer() {
+            console.log("--- DANH SÁCH ĐỘI BÓNG HIỆN TẠI ---");
+            for (let i = 0; i < playerIds.length; i++) {
+                console.log(`${i + 1}. Mã: ${playerIds[i]} - Tên: ${playerNames[i]} - Số áo: ${playerJerseyNumbers[i]}`);
+            }
+        }
+
+        function update(playerId, newName, newJerseyNumber) {
+            let index = -1;
+
+            for (let i = 0; i < playerIds.length; i++) {
+                if (playerIds[i] === playerId) {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index !== -1) {
+                playerNames[index] = newName;
+                playerJerseyNumbers[index] = newJerseyNumber;
+                return true;
+            }
+
+            return false;
+        }
+
+        printPlayer();
+
+        let idToUpdate = prompt("Nhập mã cầu thủ muốn cập nhật ID:");
+
+        let found = false;
+        for (let id of playerIds) {
+            if (id === idToUpdate) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            let newName = prompt("Nhập tên mới cho cầu thủ:");
+            let newJersey;
+
+            while (true) {
+                newJersey = +prompt("Nhập số áo mớintừ 1–99:");
+                if (newJersey >= 1 && newJersey <= 99) {
+                    break;
+                }
+                alert("Số áo không hợp lệ");
+            }
+
+            let success = update(idToUpdate, newName, newJersey);
+
+            if (success) {
+                console.log(`\nCập nhật thành công cầu thủ ${idToUpdate}!`);
+                printPlayer();
+            }
+        } else {
+            alert("Không tìm thấy cầu thủ ");
+        }
+    </script>
+</body>
+
+</html>
